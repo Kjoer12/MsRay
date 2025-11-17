@@ -1,0 +1,104 @@
+/* === BASE BODY STYLE === */
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: 'Bebas Neue', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === BACKGROUND LAYER (JERNIH) === */
+.bgcontainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("background.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -2;
+
+  filter: none;      /* pastikan tidak ter-blur */
+  opacity: 1;        /* tampak jelas */
+}
+
+/* === OVERLAY TIPIS AGAR TEKS TERBACA === */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.30); /* overlay lebih tipis supaya background terlihat jelas */
+  z-index: -1;
+}
+
+/* === MAIN CARD / CONTAINER — TANPA BLUR! === */
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+  padding: 28px;
+  border-radius: 25px;
+
+  /* Hapus blur, ganti transparansi */
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  box-shadow: 0 0 25px rgba(255, 0, 128, 0.4);
+}
+
+/* === PROFILE AREA — TIDAK BLUR === */
+.profile img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #ff008c;
+  box-shadow: 0 0 20px #ff008c;
+
+  filter: none;     /* pastikan tidak blur */
+}
+
+.profile p {
+  margin-top: 12px;
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: #ff66c9;
+  text-shadow: 0 0 10px #ff0099;
+}
+
+/* === LINK BUTTON === */
+.link a {
+  display: block;
+  margin: 15px 0;
+  padding: 15px;
+  font-size: 22px;
+  text-decoration: none;
+  background: linear-gradient(90deg, #ff0099, #ff66cc);
+  color: white;
+  border-radius: 18px;
+  transition: 0.25s ease;
+  box-shadow: 0 0 12px rgba(255, 0, 140, 0.5);
+}
+
+.link a:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 22px rgba(255, 0, 180, 1);
+}
+
+/* === FOOTER === */
+.footer {
+  margin-top: 35px;
+  font-size: 18px;
+  color: #ff99dd;
+}
